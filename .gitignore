@@ -10,3 +10,4 @@ db.*
 *.~*
 *~
 .venv/
+.ruff_cache/

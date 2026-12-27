@@ -5,9 +5,7 @@ all:
 	python manage.py migrate --no-color
 
 check:
-	flake8 --exclude migrations euser/ || true
-	flake8 --exclude migrations swsm/  || true
-	flake8 contrib/  || true
+	ruff check .
 
 clean:
 	rm -f db.sqlite3 
