@@ -1,5 +1,5 @@
-# -*- coding: utf-8 -*-
 from django.urls import path
+
 from . import apps, views
 
 app_name = apps.AppConfig.name

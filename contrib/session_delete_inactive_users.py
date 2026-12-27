@@ -1,8 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
+import argparse
 import os
 import sys
-import argparse
 
 # --- コマンドライン引数の設定 ---
 parser = argparse.ArgumentParser(
@@ -21,12 +20,13 @@ if os.path.dirname(__file__).endswith('contrib'):
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'project.settings')
 
 import django  # noqa: E402
+
 django.setup()
 # --- ここまでセットアップ ---
 
-from django.utils import timezone  # noqa: E402
 from django.contrib.auth import get_user_model  # noqa: E402
 from django.contrib.sessions.models import Session  # noqa: E402
+from django.utils import timezone  # noqa: E402
 
 User = get_user_model()
 

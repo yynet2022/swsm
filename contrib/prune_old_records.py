@@ -1,9 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
-import os
-import sys
 import argparse
 import datetime
+import os
+import sys
 
 # --- コマンドライン引数の設定 ---
 parser = argparse.ArgumentParser(
@@ -22,12 +21,14 @@ if os.path.dirname(__file__).endswith('contrib'):
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'project.settings')
 
 import django  # noqa: E402
+
 django.setup()
 # --- ここまでセットアップ ---
 
-from django.utils import timezone  # noqa: E402
 from django.contrib.sessions.models import Session  # noqa: E402
-from swsm.models import UserLog, Schedule  # noqa: E402
+from django.utils import timezone  # noqa: E402
+
+from swsm.models import Schedule, UserLog  # noqa: E402
 
 now = timezone.now()
 

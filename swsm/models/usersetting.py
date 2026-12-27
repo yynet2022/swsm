@@ -1,12 +1,16 @@
-# -*- coding: utf-8 -*-
 import uuid
-from django.db import models
+
 from django.contrib.auth import get_user_model
 from django.core.validators import MaxValueValidator, MinValueValidator
+from django.db import models
+
 from .defs import (
-    DEFAULT_S_TIME, DEFAULT_E_TIME,
-    DEFAULT_LUNCH_S_TIME, DEFAULT_LUNCH_E_TIME,
-    DEFAULT_WORKING_AT)
+    DEFAULT_E_TIME,
+    DEFAULT_LUNCH_E_TIME,
+    DEFAULT_LUNCH_S_TIME,
+    DEFAULT_S_TIME,
+    DEFAULT_WORKING_AT,
+)
 from .favoritegroup import FavoriteGroup
 
 User = get_user_model()

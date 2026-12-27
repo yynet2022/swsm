@@ -1,13 +1,14 @@
-# -*- coding: utf-8 -*-
 import datetime
-from django.views import generic
+import logging
+
 from django.contrib.auth import get_user_model
+from django.views import generic
+
 from ..apps import AppConfig
 from ..forms import EmailForm
 from ..models import Schedule, get_usersetting_object
-from .mixins import MonthCalendarMixin, WeekCalendarMixin, UtilsCalendarMixin
+from .mixins import MonthCalendarMixin, UtilsCalendarMixin, WeekCalendarMixin
 
-import logging
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.WARNING)
 # logger.setLevel(logging.INFO)
@@ -49,10 +50,8 @@ class UserSchedulesView(MonthCalendarMixin,
             only_fav = us.show_favorite_users_only
 
         s = []
-        for x in qdict.keys():
-            if not qdict[x]['user'].is_active:
-                s.append(x)
-            elif only_fav and qdict[x]['favorite'] == 0:
+        for x in qdict:
+            if not qdict[x]['user'].is_active or (only_fav and qdict[x]['favorite'] == 0):
                 s.append(x)
         for x in s:
             del qdict[x]

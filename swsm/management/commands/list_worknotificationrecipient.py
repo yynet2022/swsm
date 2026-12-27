@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
-from ..base import MyBaseCommand, ObjectDoesNotExist, _strtobool
-from ...models import WorkNotificationRecipient
 from django.contrib.auth import get_user_model
+
+from ...models import WorkNotificationRecipient
+from ..base import MyBaseCommand, ObjectDoesNotExist, _strtobool
 
 User = get_user_model()
 

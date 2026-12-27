@@ -1,9 +1,9 @@
-# -*- coding: utf-8 -*-
-from django.core.management.base import BaseCommand
-from django.core.exceptions import ObjectDoesNotExist
-import sys
 import csv
+import sys
 from distutils.util import strtobool
+
+from django.core.exceptions import ObjectDoesNotExist
+from django.core.management.base import BaseCommand
 
 __all__ = ['MyBaseCommand', 'ObjectDoesNotExist', '_strtobool']
 
@@ -35,18 +35,16 @@ class MyBaseCommand(BaseCommand):
         elif changed:
             if self.__kwargs['verbosity'] > 0:
                 print("Not update:", x, file=sys.stderr)
-        else:
-            if self.__kwargs['verbosity'] > 0:
-                print("not changed:", x, file=sys.stderr)
+        elif self.__kwargs['verbosity'] > 0:
+            print("not changed:", x, file=sys.stderr)
 
     def do_create(self, x, commit):
         if commit:
             x.save()
             if self.__kwargs['verbosity'] > 0:
                 print("Create:", x, file=sys.stderr)
-        else:
-            if self.__kwargs['verbosity'] > 0:
-                print("Not create:", x, file=sys.stderr)
+        elif self.__kwargs['verbosity'] > 0:
+            print("Not create:", x, file=sys.stderr)
 
     def do_csv_line(self, ln, commit):
         pass

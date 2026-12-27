@@ -1,8 +1,9 @@
-# -*- coding: utf-8 -*-
-from ..base import MyBaseCommand, ObjectDoesNotExist
-from ...models import Schedule
-from django.contrib.auth import get_user_model
 import datetime
+
+from django.contrib.auth import get_user_model
+
+from ...models import Schedule
+from ..base import MyBaseCommand, ObjectDoesNotExist
 
 User = get_user_model()
 

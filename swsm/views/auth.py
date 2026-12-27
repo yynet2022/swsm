@@ -1,18 +1,19 @@
-# -*- coding: utf-8 -*-
-import hashlib
 import base64
-from django.shortcuts import render, redirect
+import hashlib
+import logging
+
+from django.conf import settings
+from django.contrib.auth import authenticate, get_user_model, login, logout
+from django.contrib.sites.shortcuts import get_current_site
+from django.shortcuts import redirect, render
+from django.template.loader import render_to_string
 from django.utils import timezone
 from django.views import generic
-from django.conf import settings
-from django.template.loader import render_to_string
-from django.contrib.auth import authenticate, login, logout, get_user_model
-from django.contrib.sites.shortcuts import get_current_site
-from ..apps import AppConfig
-from ..models import UserLog, get_usersetting_object
-from ..forms import EmailForm
 
-import logging
+from ..apps import AppConfig
+from ..forms import EmailForm
+from ..models import UserLog, get_usersetting_object
+
 logger = logging.getLogger(__name__)
 # logger.setLevel(logging.WARNING)
 logger.setLevel(logging.INFO)

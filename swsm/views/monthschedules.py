@@ -1,17 +1,18 @@
-# -*- coding: utf-8 -*-
+import base64
+import datetime
+import logging
+
 from django import forms
-from django.shortcuts import render, redirect
-from django.views import generic
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied
-from ..apps import AppConfig
-from ..models import Schedule, Holiday, FavoriteGroup, FavoriteGroupUser
-from ..forms import ScheduleForm, EmailForm
-from .mixins import MonthCalendarMixin, WeekCalendarMixin, UtilsCalendarMixin
-import datetime
-import base64
+from django.shortcuts import redirect, render
+from django.views import generic
 
-import logging
+from ..apps import AppConfig
+from ..forms import EmailForm, ScheduleForm
+from ..models import FavoriteGroup, FavoriteGroupUser, Holiday, Schedule
+from .mixins import MonthCalendarMixin, UtilsCalendarMixin, WeekCalendarMixin
+
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.WARNING)
 # logger.setLevel(logging.INFO)
@@ -190,10 +191,9 @@ def month_schedules(request, *args, **kwargs):
 
             return redirect(AppConfig.name + ':monthschedules',
                             year=target_date.year, month=target_date.month)
-        else:
-            logger.info("> formset: not valid: %s" % formset.errors)
-            logger.info("> formset: errors: %d" % formset.total_error_count())
-            logger.info("> formset: form: %s" % formset.non_form_errors())
+        logger.info("> formset: not valid: %s" % formset.errors)
+        logger.info("> formset: errors: %d" % formset.total_error_count())
+        logger.info("> formset: form: %s" % formset.non_form_errors())
     else:
         formset = ScheduleCreateFormSet(None,
                                         queryset=qs_none,

@@ -1,11 +1,19 @@
-# -*- coding: utf-8 -*-
 import datetime
-from django.test import TestCase
+
 from django.contrib.auth import get_user_model
 from django.db.utils import IntegrityError
+from django.test import TestCase
+
 from swsm.models import (
-    Schedule, Holiday, Information, UserSetting, WorkStatus,
-    FavoriteGroup, FavoriteGroupUser, UserLog, WorkNotificationRecipient
+    FavoriteGroup,
+    FavoriteGroupUser,
+    Holiday,
+    Information,
+    Schedule,
+    UserLog,
+    UserSetting,
+    WorkNotificationRecipient,
+    WorkStatus,
 )
 
 User = get_user_model()

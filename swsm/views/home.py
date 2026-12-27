@@ -1,15 +1,16 @@
-# -*- coding: utf-8 -*-
 import datetime
-from django.shortcuts import redirect
-from django.views import generic
+import logging
+
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied
-from ..apps import AppConfig
-from ..forms import ScheduleForm, EmailForm
-from ..models import Schedule
-from .mixins import MonthCalendarMixin, WeekCalendarMixin, UtilsCalendarMixin
+from django.shortcuts import redirect
+from django.views import generic
 
-import logging
+from ..apps import AppConfig
+from ..forms import EmailForm, ScheduleForm
+from ..models import Schedule
+from .mixins import MonthCalendarMixin, UtilsCalendarMixin, WeekCalendarMixin
+
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.WARNING)
 # logger.setLevel(logging.INFO)

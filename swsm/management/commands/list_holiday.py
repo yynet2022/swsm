@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
-from ..base import MyBaseCommand, ObjectDoesNotExist, _strtobool
-from ...models import Holiday
 import datetime
+
+from ...models import Holiday
+from ..base import MyBaseCommand, ObjectDoesNotExist, _strtobool
 
 
 class Command(MyBaseCommand):

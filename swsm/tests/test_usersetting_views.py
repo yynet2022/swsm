@@ -1,12 +1,10 @@
-# -*- coding: utf-8 -*-
 import logging
-from django.test import TestCase, Client
-from django.urls import reverse
-from django.contrib.auth import get_user_model
-from swsm.models import (
-    UserSetting, FavoriteGroup, WorkNotificationRecipient
-)
 
+from django.contrib.auth import get_user_model
+from django.test import Client, TestCase
+from django.urls import reverse
+
+from swsm.models import FavoriteGroup, UserSetting, WorkNotificationRecipient
 
 User = get_user_model()
 

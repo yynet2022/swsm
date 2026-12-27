@@ -1,8 +1,8 @@
-# -*- coding: utf-8 -*-
 import uuid
+
+from django.contrib.auth import get_user_model
 from django.db import models
 from django.utils import timezone
-from django.contrib.auth import get_user_model
 
 User = get_user_model()
 
@@ -22,10 +22,9 @@ class WorkStatus(models.Model):
     def status_sf(self):
         if self.status == 10:
             return '○'
-        elif self.status == 20:
+        if self.status == 20:
             return '△'
-        else:
-            return '×'
+        return '×'
 
     def __str__(self):
         try:

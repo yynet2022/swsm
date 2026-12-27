@@ -1,13 +1,17 @@
-# -*- coding: utf-8 -*-
 import calendar
 import datetime
-from ..models import (
-    Holiday, Information,
-    DEFAULT_S_TIME, DEFAULT_E_TIME,
-    DEFAULT_LUNCH_S_TIME, DEFAULT_LUNCH_E_TIME,
-    DEFAULT_WORKING_AT)
-
 import logging
+
+from ..models import (
+    DEFAULT_E_TIME,
+    DEFAULT_LUNCH_E_TIME,
+    DEFAULT_LUNCH_S_TIME,
+    DEFAULT_S_TIME,
+    DEFAULT_WORKING_AT,
+    Holiday,
+    Information,
+)
+
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.WARNING)
 # logger.setLevel(logging.INFO)
@@ -72,14 +76,12 @@ class MonthCalendarMixin(BaseCalendarMixin):
     def get_prev_month(self, date):
         if date.month == 1:
             return date.replace(year=date.year-1, month=12, day=1)
-        else:
-            return date.replace(month=date.month-1, day=1)
+        return date.replace(month=date.month-1, day=1)
 
     def get_next_month(self, date):
         if date.month == 12:
             return date.replace(year=date.year+1, month=1, day=1)
-        else:
-            return date.replace(month=date.month+1, day=1)
+        return date.replace(month=date.month+1, day=1)
 
     def get_month_days(self, date):
         # return self.calendar.monthdatescalendar(date.year, date.month)
@@ -114,10 +116,9 @@ class UtilsCalendarMixin:
         if year and month and day:
             return datetime.date(year=int(year),
                                  month=int(month), day=int(day))
-        elif month and year:
+        if month and year:
             return datetime.date(year=int(year), month=int(month), day=1)
-        else:
-            return datetime.date.today()
+        return datetime.date.today()
 
     @property
     def target_date(self):
@@ -144,8 +145,7 @@ class UtilsCalendarMixin:
             x = self.object_filter(**kwargs)
             if x.exists():
                 return x.first()
-            else:
-                return self.get_model()
+            return self.get_model()
         return None
 
     def get_initial(self):
@@ -155,7 +155,7 @@ class UtilsCalendarMixin:
         return v
 
     def get_week_schedules(self, days):
-        schedules = {day: None for day in days}
+        schedules = dict.fromkeys(days)
 
         first = days[0]
         last = days[-1]
@@ -168,7 +168,7 @@ class UtilsCalendarMixin:
         return schedules
 
     def get_week_holidays(self, days):
-        holidays = {day: "" for day in days}
+        holidays = dict.fromkeys(days, "")
 
         first = days[0]
         last = days[-1]

@@ -1,18 +1,23 @@
-# -*- coding: utf-8 -*-
+import logging
+
 from django import forms
-from django.shortcuts import render, redirect
-from django.views import generic
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db.utils import IntegrityError
 from django.db import transaction
+from django.db.utils import IntegrityError
+from django.shortcuts import redirect, render
+from django.views import generic
+
 from ..apps import AppConfig
 from ..forms import UserSettingForm
-from ..models import (UserSetting, get_usersetting_object,
-                      FavoriteGroup, get_favoritegroup_object,
-                      WorkNotificationRecipient)
+from ..models import (
+    FavoriteGroup,
+    UserSetting,
+    WorkNotificationRecipient,
+    get_favoritegroup_object,
+    get_usersetting_object,
+)
 
-import logging
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.WARNING)
 

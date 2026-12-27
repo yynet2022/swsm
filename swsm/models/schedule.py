@@ -1,9 +1,10 @@
-# -*- coding: utf-8 -*-
 import uuid
+
+from django.contrib.auth import get_user_model
 from django.db import models
 from django.utils import timezone
-from django.contrib.auth import get_user_model
-from .defs import DEFAULT_S_TIME, DEFAULT_E_TIME, DEFAULT_WORKING_AT
+
+from .defs import DEFAULT_E_TIME, DEFAULT_S_TIME, DEFAULT_WORKING_AT
 
 User = get_user_model()
 

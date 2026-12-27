@@ -1,8 +1,8 @@
-# -*- coding: utf-8 -*-
-from django.core.management.base import BaseCommand
-from django.core.management.utils import get_random_secret_key
 import sys
 from pathlib import Path
+
+from django.core.management.base import BaseCommand
+from django.core.management.utils import get_random_secret_key
 
 __all__ = ['Command']
 
@@ -15,14 +15,14 @@ class Command(BaseCommand):
     def handle(self, *args, **kwargs):
         try:
             mode = 'w' if kwargs['force'] else 'wx'
-            p = Path('.') / 'project' / 'local_settings.py'
+            p = Path('project') / 'local_settings.py'
             print("Making '", p, "'...", flush=True, sep='', end=' ')
             with p.open(mode) as fd:
                 fd.write("# -*- coding: utf-8 -*-\n")
                 fd.write("#\n")
 
                 secret_key = get_random_secret_key()
-                fd.write("SECRET_KEY = 'easy_setup#{0}'\n".format(secret_key))
+                fd.write(f"SECRET_KEY = 'easy_setup#{secret_key}'\n")
                 fd.write("\n")
                 fd.write("ALLOWED_HOSTS = ['*']\n")
                 fd.write("\n")

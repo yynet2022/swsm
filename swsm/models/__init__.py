@@ -1,27 +1,38 @@
-# -*- coding: utf-8 -*-
 from .defs import (
-    DEFAULT_S_TIME, DEFAULT_E_TIME,
-    DEFAULT_LUNCH_S_TIME, DEFAULT_LUNCH_E_TIME,
-    DEFAULT_WORKING_AT)
-from .schedule import Schedule
+    DEFAULT_E_TIME,
+    DEFAULT_LUNCH_E_TIME,
+    DEFAULT_LUNCH_S_TIME,
+    DEFAULT_S_TIME,
+    DEFAULT_WORKING_AT,
+)
+from .favoritegroup import (
+    FavoriteGroup,
+    FavoriteGroupUser,
+    get_favoritegroup_object,
+)
 from .holiday import Holiday
 from .information import Information
-from .usersetting import UserSetting, get_usersetting_object
-from .workstatus import WorkStatus
-from .favoritegroup import (
-    FavoriteGroup, get_favoritegroup_object, FavoriteGroupUser)
+from .schedule import Schedule
 from .userlog import UserLog
+from .usersetting import UserSetting, get_usersetting_object
 from .worknotificationrecipient import WorkNotificationRecipient
+from .workstatus import WorkStatus
 
-__all__ = ['DEFAULT_S_TIME', 'DEFAULT_E_TIME',
-           'DEFAULT_LUNCH_S_TIME', 'DEFAULT_LUNCH_E_TIME',
-           'DEFAULT_WORKING_AT',
-           'Schedule',
-           'Holiday',
-           'Information',
-           'UserSetting', 'get_usersetting_object',
-           'WorkStatus',
-           'FavoriteGroup', 'get_favoritegroup_object', 'FavoriteGroupUser',
-           'UserLog',
-           'WorkNotificationRecipient',
-           ]
+__all__ = [
+    'DEFAULT_E_TIME',
+    'DEFAULT_LUNCH_E_TIME',
+    'DEFAULT_LUNCH_S_TIME',
+    'DEFAULT_S_TIME',
+    'DEFAULT_WORKING_AT',
+    'FavoriteGroup',
+    'FavoriteGroupUser',
+    'Holiday',
+    'Information',
+    'Schedule',
+    'UserLog',
+    'UserSetting',
+    'WorkNotificationRecipient',
+    'WorkStatus',
+    'get_favoritegroup_object',
+    'get_usersetting_object',
+]

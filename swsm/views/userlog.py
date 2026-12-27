@@ -1,17 +1,18 @@
-# -*- coding: utf-8 -*-
+import codecs
+import csv
+import logging
+
 from django import forms
-from django.http import StreamingHttpResponse
-from django.shortcuts import render, redirect
 from django.contrib.auth import get_user_model
-from django.core.paginator import Paginator, PageNotAnInteger, EmptyPage
 from django.core.exceptions import PermissionDenied
+from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.db.models import Q
+from django.http import StreamingHttpResponse
+from django.shortcuts import redirect, render
+
 from ..apps import AppConfig
 from ..models import UserLog
-import csv
-import codecs
 
-import logging
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.WARNING)
 # logger.setLevel(logging.INFO)
@@ -167,7 +168,7 @@ def user_log(request, *args, **kwargs):
         # 動作は、多少「あれ？」と思うこともあるだろうけど。
         return redirect(AppConfig.name + ':userlog',
                         filterbits=filterbits, page=pnum)
-    elif request.method.lower() == 'post':  # ここも通らないハズ
+    if request.method.lower() == 'post':  # ここも通らないハズ
         logger.error("> formset: not valid: %s" % formset.errors)
         logger.error("> formset: errors: %d" % formset.total_error_count())
         logger.error("> formset: form: %s" % formset.non_form_errors())
@@ -207,5 +208,5 @@ def user_log_download(request, *args, **kwargs):
                                      content_type='text/csv')
     filename = 'userlog.csv'
     response['Content-Disposition'] = \
-        'attachment; filename={}'.format(filename)
+        f'attachment; filename={filename}'
     return response

@@ -1,9 +1,10 @@
-# -*- coding: utf-8 -*-
+import logging
+
 from django import forms
+
 # from django.utils.translation import gettext_lazy as _
 from ..models import Schedule
 
-import logging
 logger = logging.getLogger(__name__)
 # logger.setLevel(logging.WARNING)
 logger.setLevel(logging.INFO)

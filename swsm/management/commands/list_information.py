@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
-from ..base import MyBaseCommand, ObjectDoesNotExist
-from ...models import Information
 import datetime
+
+from ...models import Information
+from ..base import MyBaseCommand, ObjectDoesNotExist
 
 
 class Command(MyBaseCommand):

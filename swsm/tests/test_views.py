@@ -1,10 +1,11 @@
-# -*- coding: utf-8 -*-
 import datetime
-from django.test import TestCase, Client
-from django.urls import reverse
+
 from django.contrib.auth import get_user_model
+from django.test import Client, TestCase
+from django.urls import reverse
 from django.utils import timezone
-from swsm.models import Schedule, Information, UserSetting, WorkStatus
+
+from swsm.models import Information, Schedule, UserSetting, WorkStatus
 
 User = get_user_model()
 

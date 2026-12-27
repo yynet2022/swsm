@@ -1,8 +1,9 @@
-# -*- coding: utf-8 -*-
-from ..base import MyBaseCommand, ObjectDoesNotExist, _strtobool
-from ...models import UserSetting, FavoriteGroup
-from django.contrib.auth import get_user_model
 import datetime
+
+from django.contrib.auth import get_user_model
+
+from ...models import FavoriteGroup, UserSetting
+from ..base import MyBaseCommand, ObjectDoesNotExist, _strtobool
 
 User = get_user_model()
 

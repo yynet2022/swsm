@@ -1,17 +1,17 @@
-# -*- coding: utf-8 -*-
-from django.utils import timezone
-from django.shortcuts import render, redirect
-from django.contrib.sites.shortcuts import get_current_site
-from django.core.mail import get_connection, EmailMultiAlternatives
-from django.conf import settings
-from django.template.loader import render_to_string
-from ..apps import AppConfig
-from ..models import (
-    WorkStatus, UserLog, Holiday, get_usersetting_object)
 import datetime
+import logging
 from textwrap import indent
 
-import logging
+from django.conf import settings
+from django.contrib.sites.shortcuts import get_current_site
+from django.core.mail import EmailMultiAlternatives, get_connection
+from django.shortcuts import redirect, render
+from django.template.loader import render_to_string
+from django.utils import timezone
+
+from ..apps import AppConfig
+from ..models import Holiday, UserLog, WorkStatus, get_usersetting_object
+
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.WARNING)
 # logger.setLevel(logging.INFO)

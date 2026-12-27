@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 import os
 import sys
 
@@ -8,13 +7,14 @@ if os.path.dirname(__file__).endswith('contrib'):
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'project.settings')
 
-import django  # noqa: E402
+import django
+
 django.setup()
 
-from django.utils import timezone  # noqa: E402
 from django.contrib.auth import get_user_model  # noqa: E402
+from django.utils import timezone  # noqa: E402
 
-from swsm.models import UserLog, Schedule  # noqa: E402
+from swsm.models import Schedule, UserLog  # noqa: E402
 
 User = get_user_model()
 

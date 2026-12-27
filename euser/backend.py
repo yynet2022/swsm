@@ -1,9 +1,9 @@
-# -*- coding: utf-8 -*-
+# import datetime
+import logging
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.backends import BaseBackend
 from django.utils import timezone
-# import datetime
-import logging
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.WARNING)
