@@ -2,6 +2,7 @@
 import argparse
 import os
 import sys
+from pathlib import Path
 
 # --- コマンドライン引数の設定 ---
 parser = argparse.ArgumentParser(
@@ -14,8 +15,9 @@ args = parser.parse_args()
 DRY_RUN = args.dry_run
 
 # --- Djangoプロジェクトのパス設定 ---
-if os.path.dirname(__file__).endswith('contrib'):
-    sys.path.append(os.path.dirname(__file__)[:-7])
+base_dir = Path(__file__).resolve().parent
+if base_dir.name == 'contrib':
+    sys.path.append(str(base_dir.parent))
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'project.settings')
 

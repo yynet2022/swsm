@@ -41,7 +41,7 @@ class UserSettingView(generic.UpdateView):
 
         context = super().get_context_data(**kwargs)
         context['usersetting_leftmenuitem_1'] = 'active'
-        logger.info("< us.get_context_data: ", context)
+        logger.info("< us.get_context_data: %s", context)
         return context
 
     def form_valid(self, form):

@@ -1,13 +1,15 @@
 #!/usr/bin/env python
 import os
 import sys
+from pathlib import Path
 
-if os.path.dirname(__file__).endswith('contrib'):
-    sys.path.append(os.path.dirname(__file__)[:-7])
+base_dir = Path(__file__).resolve().parent
+if base_dir.name == 'contrib':
+    sys.path.append(str(base_dir.parent))
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'project.settings')
 
-import django
+import django  # noqa: E402
 
 django.setup()
 

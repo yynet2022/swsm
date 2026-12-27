@@ -1,6 +1,7 @@
 import csv
 import sys
 from distutils.util import strtobool
+from pathlib import Path
 
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.management.base import BaseCommand
@@ -50,7 +51,7 @@ class MyBaseCommand(BaseCommand):
         pass
 
     def readfromcsv(self, filename, commit=False):
-        with open(filename, newline='') as fd:
+        with Path(filename).open(newline='') as fd:
             for ln in csv.reader(fd):
                 try:
                     self.do_csv_line(ln, commit)
