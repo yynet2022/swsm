@@ -3,7 +3,8 @@ import datetime
 from django.test import TestCase, Client
 from django.urls import reverse
 from django.contrib.auth import get_user_model
-from swsm.models import Schedule, Information
+from django.utils import timezone
+from swsm.models import Schedule, Information, UserSetting, WorkStatus
 
 User = get_user_model()
 
@@ -164,3 +165,88 @@ class HomeViewTests(TestCase):
         response = self.client.get(reverse('swsm:home'))
         self.assertContains(response, "Test Info 1")
         self.assertContains(response, "Test Info 2")
+
+
+class UserSchedulesViewTests(TestCase):
+
+    def setUp(self):
+        """UserSetting 未作成の認証済みユーザーを準備する。"""
+        self.client = Client()
+        self.user = User.objects.create_user(
+            email="userschedules@example.com",
+            password="password123"
+        )
+        self.client.force_login(self.user)
+
+    def test_userschedules_without_usersetting(self):
+        """
+        UserSetting 未作成のユーザーでも UserSchedulesView が
+        エラーにならず UserSetting が自動作成されるかテスト。
+        """
+        self.assertFalse(
+            UserSetting.objects.filter(user=self.user).exists())
+        response = self.client.get(reverse('swsm:userschedules'))
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(
+            UserSetting.objects.filter(user=self.user).exists())
+
+
+class WorkStatusViewTests(TestCase):
+
+    def setUp(self):
+        """UserSetting 未作成の認証済みユーザーと本日の予定を準備する。"""
+        self.client = Client()
+        self.user = User.objects.create_user(
+            email="workstatus@example.com",
+            password="password123"
+        )
+        self.today = datetime.date.today()
+        Schedule.objects.create(user=self.user, date=self.today)
+        self.client.force_login(self.user)
+
+    def test_workstatus_post_without_usersetting(self):
+        """
+        UserSetting 未作成のユーザーでも work_status の POST が
+        エラーにならず UserSetting と WorkStatus が作成されるかテスト。
+        """
+        self.assertFalse(
+            UserSetting.objects.filter(user=self.user).exists())
+        response = self.client.post(reverse('swsm:workstatus'), {
+            'workstatus': 'in',
+            'next': 'swsm:home',
+        })
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(
+            UserSetting.objects.filter(user=self.user).exists())
+        ws = WorkStatus.objects.get(user=self.user)
+        self.assertEqual(ws.status, 10)
+
+
+class AuthTokenEmailViewTests(TestCase):
+
+    def setUp(self):
+        """トークン認証用のユーザーを準備する。"""
+        self.client = Client()
+        self.user = User.objects.create_user(
+            email="authtoken@example.com",
+            password="password123"
+        )
+        self.user.token = "testtoken123456"
+        self.user.access_at = timezone.now()
+        self.user.save()
+
+    def test_auth_token_login_creates_usersetting(self):
+        """
+        メールトークンログイン成功時に UserSetting が自動作成されるかテスト。
+        """
+        self.assertFalse(
+            UserSetting.objects.filter(user=self.user).exists())
+        url = reverse('swsm:authtokenemail', kwargs={
+            'token': self.user.token,
+            'eid': self.user.get_eid(),
+        })
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context['user'].is_authenticated)
+        self.assertTrue(
+            UserSetting.objects.filter(user=self.user).exists())

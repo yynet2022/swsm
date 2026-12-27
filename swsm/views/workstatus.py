@@ -6,7 +6,8 @@ from django.core.mail import get_connection, EmailMultiAlternatives
 from django.conf import settings
 from django.template.loader import render_to_string
 from ..apps import AppConfig
-from ..models import WorkStatus, UserLog, Holiday
+from ..models import (
+    WorkStatus, UserLog, Holiday, get_usersetting_object)
 import datetime
 from textwrap import indent
 
@@ -125,7 +126,8 @@ def work_status(request, *args, **kwargs):
                 workstatus = WorkStatus.objects.create(user=request.user)
 
             title = None
-            wnr_subs = request.user.usersetting.wnr_subject
+            us = get_usersetting_object(request.user)
+            wnr_subs = us.wnr_subject
             if submit == "in":
                 logger.info("> workstatus to IN")
                 ws = workstatus.status
@@ -177,10 +179,7 @@ def work_status(request, *args, **kwargs):
                 schstr = get_schstr(request.user, nn)
                 current_site = get_current_site(request)
                 domain = current_site.domain
-                try:
-                    myname = request.user.usersetting.nickname
-                except Exception:
-                    myname = ''
+                myname = us.nickname
                 if not myname:
                     myname = request.user.get_short_name()
                 context = {

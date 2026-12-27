@@ -9,7 +9,7 @@ from django.template.loader import render_to_string
 from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.contrib.sites.shortcuts import get_current_site
 from ..apps import AppConfig
-from ..models import UserLog
+from ..models import UserLog, get_usersetting_object
 from ..forms import EmailForm
 
 import logging
@@ -109,6 +109,7 @@ class AuthTokenEmail(generic.TemplateView):
         if user is not None:
             login(self.request, user)
             logger.debug("> auth:OK")
+            get_usersetting_object(user)
             UserLog.objects.create(user=user, message="ログイン成功")
         else:
             logger.warning("> auth:NG")

@@ -4,7 +4,7 @@ from django.views import generic
 from django.contrib.auth import get_user_model
 from ..apps import AppConfig
 from ..forms import EmailForm
-from ..models import Schedule
+from ..models import Schedule, get_usersetting_object
 from .mixins import MonthCalendarMixin, WeekCalendarMixin, UtilsCalendarMixin
 
 import logging
@@ -45,7 +45,8 @@ class UserSchedulesView(MonthCalendarMixin,
         only_fav = False
         if self.request.user.is_authenticated:
             del qdict[self.request.user.pk]
-            only_fav = self.request.user.usersetting.show_favorite_users_only
+            us = get_usersetting_object(self.request.user)
+            only_fav = us.show_favorite_users_only
 
         s = []
         for x in qdict.keys():
